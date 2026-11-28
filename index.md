@@ -204,13 +204,30 @@ Deux tables servent uniquement à sécuriser la connexion. Elles ne contiennent 
 automatiquement — deux minutes pour les codes d'échange, quinze minutes pour les défis de
 connexion. Les lignes expirées sont effacées une heure plus tard.
 
+### Le jeton de notification, si vous allumez une alerte des amis
+
+Rien tant que vous n'allumez pas, dans les Réglages, l'une des deux alertes des amis du
+Radar (« Un ami te dépasse », « Un ami marque un coup »). Si vous en allumez une, nous
+conservons, pour l'appareil sur lequel vous l'avez fait :
+
+- son **jeton de notification**, l'adresse technique par laquelle une notification peut le
+  joindre ;
+- le système de l'appareil (iOS ou Android) et la langue des textes ;
+- lesquelles des deux alertes sont allumées, et la date du dernier passage.
+
+Pour ne pas vous prévenir deux fois de la même chose ni plus de trois fois par jour, nous
+tenons aussi un **journal des alertes envoyées** (à qui, pour quel événement, quel jour),
+effacé au bout de 30 jours, et le dernier total de points connu de chaque compte, qui
+permet de dire qu'un ami est passé devant. Le détail est en section 7.
+
 ### Ce que nous ne collectons pas
 
 Ni votre position, ni vos contacts, ni votre carnet d'adresses, ni l'identifiant
 publicitaire de votre appareil, ni la liste de vos autres applications, ni aucune donnée
 biométrique. L'application ne vous demande ni position, ni contacts, ni photos, ni micro,
 ni caméra. **La seule autorisation qu'elle peut demander est celle d'afficher des
-notifications**, et seulement si vous allumez vous-même un rappel du Radar (section 7).
+notifications**, et seulement si vous allumez vous-même un rappel ou une alerte du Radar
+(section 7).
 
 ## 5. Sur votre appareil
 
@@ -218,7 +235,9 @@ L'application conserve localement :
 
 - votre choix de langue ;
 - votre choix d'affichage des libellés de la barre d'onglets ;
-- vos réglages du Radar : quels rappels vous avez allumés ;
+- vos réglages du Radar : quels rappels vous avez allumés, et à quelles heures ;
+- le jeton de notification de l'appareil, **seulement si vous avez allumé une alerte des
+  amis**, pour pouvoir le retirer de notre serveur quand vous l'éteignez ou vous déconnectez ;
 - votre ordre de tri de la bibliothèque, et votre mode d'affichage du Panthéon ;
 - une **copie de travail** des données déjà chargées — vos jeux, vos succès — pour que
   l'application s'ouvre sans attendre le réseau ;
@@ -273,6 +292,16 @@ Eukleia. Nous ne lui transmettons aucune autre donnée.
 
 **RetroAchievements.** Interrogé uniquement si vous avez lié un compte, avec votre pseudo
 et votre clé d'API.
+
+**Expo (650 Industries, Inc., États-Unis), puis Apple ou Google : l'acheminement des
+alertes des amis.** Uniquement si vous avez allumé une alerte des amis du Radar
+(section 7). Pour chaque alerte, notre serveur remet au service de notifications d'Expo le
+jeton de votre appareil et le texte de l'alerte ; Expo le confie à Apple (APNs) pour un
+iPhone, à Google (Firebase Cloud Messaging) pour un appareil Android, qui l'affichent. Le
+texte nomme un de vos amis par le nom de son profil, et parfois un jeu ou un haut fait.
+**Rien d'autre ne part : ni votre identifiant de compte, ni votre nom, ni vos identifiants
+de plateforme.** Si vous n'allumez aucune alerte des amis, aucun de ces trois services ne
+reçoit quoi que ce soit.
 
 **Apple et Google**, si vous vous connectez par l'un d'eux : ils savent que vous utilisez
 Eukleia, comme pour toute application où l'on se connecte ainsi.
@@ -391,21 +420,48 @@ jamais partagés.**
 immédiatement et **dans les deux sens** : vous ne voyez plus ses données, il ne voit plus
 les vôtres.
 
+**Un ami peut aussi en être prévenu par une notification**, s'il a allumé une alerte des
+amis du Radar (section 7) : quand vous le dépassez au classement, ou quand vous terminez un
+jeu, débloquez un succès légendaire ou obtenez un haut fait. L'alerte ne dit rien qu'il ne
+lirait déjà dans le classement ou dans le fil d'activité, et si vous vous êtes retiré du fil
+dans les Réglages, vos coups ne sont annoncés à personne.
+
 N'ajoutez donc que des personnes à qui vous acceptez de montrer votre activité de jeu.
 
 ## 7. Notifications
 
-**Notre serveur n'envoie aucune notification**, et l'application ne collecte aucun jeton de
-notification. Rien dans la base ne peut en stocker.
+Tout est éteint par défaut. L'application ne vous demande l'autorisation d'afficher des
+notifications qu'au moment où vous allumez vous-même un rappel ou une alerte du Radar,
+dans les Réglages. Il y en a de deux sortes, et elles ne fonctionnent pas de la même façon.
 
-**Le Radar.** Si vous allumez un rappel du Radar dans les Réglages (la sortie d'un jeu de
-votre liste de souhaits, les défis de la semaine, une chasse délaissée), l'application
-vous demande alors l'autorisation d'afficher des notifications, puis **programme ces
+**Les trois rappels : ils restent sur votre appareil.** La sortie d'un jeu de votre liste
+de souhaits, les défis de la semaine, une chasse délaissée. L'application **programme ces
 rappels sur votre appareil**, à partir de ce qu'elle sait déjà. Ils sont préparés et
 affichés par votre téléphone : rien de plus n'est envoyé à notre serveur ni à un service
-de notification, et vos réglages du Radar ne quittent pas l'appareil. Tout est éteint par
-défaut. Éteindre un rappel, retirer l'autorisation dans les réglages du système ou
-désinstaller l'application y met fin.
+de notification, aucun jeton n'est demandé pour eux, et leurs réglages ne quittent pas
+l'appareil.
+
+**Les deux alertes des amis : elles sont envoyées par notre serveur.** « Un ami te
+dépasse » (un ami passe devant vous au classement) et « Un ami marque un coup » (un ami
+termine un jeu, débloque un succès légendaire ou obtient un haut fait). Votre téléphone ne
+peut pas savoir seul ce que fait un ami : c'est notre serveur qui envoie l'alerte, au
+moment où cet ami synchronise ses succès.
+
+- **Ce que cela demande.** En allumant l'une des deux, votre appareil demande un jeton de
+  notification et le confie à notre serveur (section 4). Tant que vous n'en allumez
+  aucune, aucun jeton n'est demandé ni conservé.
+- **Par où passe l'alerte.** Par le service de notifications d'Expo, puis par Apple ou
+  Google (section 6), avec le jeton de l'appareil et le texte affiché.
+- **Ce qu'elle dit.** Le nom de profil de votre ami et, selon le cas, le jeu ou le haut
+  fait : rien de plus que ce que le classement et le fil d'activité vous montrent déjà.
+- **Ses limites.** Trois alertes par jour au plus, jamais deux fois pour le même
+  événement, et rien d'antérieur à votre amitié.
+- **Comment cela s'arrête.** Éteindre les deux alertes **supprime le jeton de notre
+  serveur**. Il est aussi supprimé quand vous vous déconnectez, quand vous supprimez votre
+  compte, et quand Apple ou Google nous signalent que l'appareil ne le reconnaît plus.
+
+Éteindre un rappel ou une alerte, retirer l'autorisation dans les réglages du système ou
+désinstaller l'application met fin à l'affichage des notifications.
 
 ## 8. Vos droits, et comment les exercer
 
@@ -451,7 +507,9 @@ Tant que votre compte existe. Elles sont supprimées **immédiatement** lorsque 
 supprimez votre compte, sans période de rétention ni copie de sauvegarde conservée à
 cette fin.
 
-Les données techniques de connexion (section 4) expirent en quelques minutes.
+Les données techniques de connexion (section 4) expirent en quelques minutes. Le jeton de
+notification est supprimé dès que vous éteignez les alertes des amis ou vous déconnectez,
+et le journal des alertes envoyées au bout de 30 jours (sections 4 et 7).
 
 ### Première exception : les identifiants de transaction d'achat
 
