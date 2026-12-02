@@ -4,7 +4,7 @@ title: Politique de confidentialité — Eukleia
 
 # Politique de confidentialité — Eukleia
 
-**Dernière mise à jour :** 28 novembre 2026
+**Dernière mise à jour :** 30 novembre 2026
 
 ## 1. En résumé
 
@@ -204,21 +204,24 @@ Deux tables servent uniquement à sécuriser la connexion. Elles ne contiennent 
 automatiquement — deux minutes pour les codes d'échange, quinze minutes pour les défis de
 connexion. Les lignes expirées sont effacées une heure plus tard.
 
-### Le jeton de notification, si vous allumez une alerte des amis
+### Le jeton de notification, si vous allumez une alerte envoyée par notre serveur
 
-Rien tant que vous n'allumez pas, dans les Réglages, l'une des deux alertes des amis du
-Radar (« Un ami te dépasse », « Un ami marque un coup »). Si vous en allumez une, nous
+Rien tant que vous n'allumez pas, dans les Réglages, l'une des trois alertes du Radar que
+notre serveur envoie (« Un ami te dépasse », « Un ami marque un coup », « Un jeu terminé
+reçoit des succès »). Si vous en allumez une, nous
 conservons, pour l'appareil sur lequel vous l'avez fait :
 
 - son **jeton de notification**, l'adresse technique par laquelle une notification peut le
   joindre ;
 - le système de l'appareil (iOS ou Android) et la langue des textes ;
-- lesquelles des deux alertes sont allumées, et la date du dernier passage.
+- lesquelles des trois alertes sont allumées, et la date du dernier passage.
 
 Pour ne pas vous prévenir deux fois de la même chose ni plus de trois fois par jour, nous
 tenons aussi un **journal des alertes envoyées** (à qui, pour quel événement, quel jour),
 effacé au bout de 30 jours, et le dernier total de points connu de chaque compte, qui
-permet de dire qu'un ami est passé devant. Le détail est en section 7.
+permet de dire qu'un ami est passé devant. Nous notons aussi, pour chaque compte, les jeux
+qu'il avait terminés et qui ont reçu de nouveaux succès (quel jeu, combien de succès, quel
+jour). Le détail est en section 7.
 
 ### Ce que nous ne collectons pas
 
@@ -236,8 +239,8 @@ L'application conserve localement :
 - votre choix de langue ;
 - votre choix d'affichage des libellés de la barre d'onglets ;
 - vos réglages du Radar : quels rappels vous avez allumés, et à quelles heures ;
-- le jeton de notification de l'appareil, **seulement si vous avez allumé une alerte des
-  amis**, pour pouvoir le retirer de notre serveur quand vous l'éteignez ou vous déconnectez ;
+- le jeton de notification de l'appareil, **seulement si vous avez allumé une alerte
+  envoyée par notre serveur**, pour pouvoir le retirer de notre serveur quand vous l'éteignez ou vous déconnectez ;
 - votre ordre de tri de la bibliothèque, et votre mode d'affichage du Panthéon ;
 - une **copie de travail** des données déjà chargées — vos jeux, vos succès — pour que
   l'application s'ouvre sans attendre le réseau ;
@@ -294,13 +297,14 @@ Eukleia. Nous ne lui transmettons aucune autre donnée.
 et votre clé d'API.
 
 **Expo (650 Industries, Inc., États-Unis), puis Apple ou Google : l'acheminement des
-alertes des amis.** Uniquement si vous avez allumé une alerte des amis du Radar
-(section 7). Pour chaque alerte, notre serveur remet au service de notifications d'Expo le
+alertes envoyées par notre serveur.** Uniquement si vous avez allumé l'une de ces alertes
+du Radar (section 7). Pour chaque alerte, notre serveur remet au service de notifications d'Expo le
 jeton de votre appareil et le texte de l'alerte ; Expo le confie à Apple (APNs) pour un
 iPhone, à Google (Firebase Cloud Messaging) pour un appareil Android, qui l'affichent. Le
-texte nomme un de vos amis par le nom de son profil, et parfois un jeu ou un haut fait.
+texte nomme un de vos amis par le nom de son profil, et parfois un jeu ou un haut fait ;
+pour « Un jeu terminé reçoit des succès », il nomme le jeu et le nombre de succès ajoutés.
 **Rien d'autre ne part : ni votre identifiant de compte, ni votre nom, ni vos identifiants
-de plateforme.** Si vous n'allumez aucune alerte des amis, aucun de ces trois services ne
+de plateforme.** Si vous n'allumez aucune de ces alertes, aucun de ces trois services ne
 reçoit quoi que ce soit.
 
 **Apple et Google**, si vous vous connectez par l'un d'eux : ils savent que vous utilisez
@@ -456,9 +460,18 @@ moment où cet ami synchronise ses succès.
   fait : rien de plus que ce que le classement et le fil d'activité vous montrent déjà.
 - **Ses limites.** Trois alertes par jour au plus, jamais deux fois pour le même
   événement, et rien d'antérieur à votre amitié.
-- **Comment cela s'arrête.** Éteindre les deux alertes **supprime le jeton de notre
-  serveur**. Il est aussi supprimé quand vous vous déconnectez, quand vous supprimez votre
+- **Comment cela s'arrête.** Éteindre toutes les alertes envoyées par notre serveur
+  **supprime le jeton de notre serveur**. Il est aussi supprimé quand vous vous déconnectez, quand vous supprimez votre
   compte, et quand Apple ou Google nous signalent que l'appareil ne le reconnaît plus.
+
+**« Un jeu terminé reçoit des succès » : envoyée elle aussi par notre serveur, mais elle ne
+parle que de vos jeux.** Quand une mise à jour ou une extension ajoute des succès à un jeu
+que vous aviez terminé, notre serveur vous prévient. Pour les jeux Steam, il relit une fois
+par jour, auprès de Steam, la liste publique des succès des jeux terminés : il ne transmet
+à Steam que l'identifiant du jeu, rien qui vous désigne. Pour PlayStation, Xbox et
+RetroAchievements, il le constate à votre synchronisation suivante. L'alerte demande le
+même jeton, passe par les mêmes services et obéit aux mêmes limites que les alertes des
+amis ; elle n'est envoyée qu'à vous, et ne dit à aucun ami que votre jeu a changé.
 
 Éteindre un rappel ou une alerte, retirer l'autorisation dans les réglages du système ou
 désinstaller l'application met fin à l'affichage des notifications.
@@ -508,7 +521,8 @@ supprimez votre compte, sans période de rétention ni copie de sauvegarde conse
 cette fin.
 
 Les données techniques de connexion (section 4) expirent en quelques minutes. Le jeton de
-notification est supprimé dès que vous éteignez les alertes des amis ou vous déconnectez,
+notification est supprimé dès que vous éteignez les alertes envoyées par notre serveur ou
+vous déconnectez,
 et le journal des alertes envoyées au bout de 30 jours (sections 4 et 7).
 
 ### Première exception : les identifiants de transaction d'achat
