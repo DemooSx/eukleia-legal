@@ -4,7 +4,7 @@ title: Politique de confidentialité — Eukleia
 
 # Politique de confidentialité — Eukleia
 
-**Dernière mise à jour :** 30 novembre 2026
+**Dernière mise à jour :** 2 décembre 2026
 
 ## 1. En résumé
 
@@ -68,9 +68,10 @@ toujours** — à vous comme à nous. L'application vous l'annonce avant que vou
 **Conséquence sur vos droits, et elle est réelle :** des données devenues inaccessibles
 de cette façon ne peuvent plus être supprimées depuis l'application, puisqu'il n'existe
 plus aucun moyen de prouver qu'elles sont les vôtres. Elles ne désignent alors personne —
-une session anonyme ne porte ni adresse e-mail, ni nom, ni identifiant de fournisseur —
-mais elles subsistent. **Si cela vous gêne, créez un compte**, ou supprimez vos données
-avant de désinstaller.
+une session anonyme ne porte ni adresse e-mail, ni nom, ni identifiant de fournisseur.
+**Elles ne restent pas indéfiniment : un compte sans adresse qui ne s'est pas connecté
+depuis douze mois est effacé automatiquement** — voir la section 9. Si vous ne voulez pas
+attendre, créez un compte, ou supprimez vos données avant de désinstaller.
 
 Vous pouvez à tout moment attacher un compte Apple ou Google à une session anonyme : la
 liaison se fait sur le même compte côté serveur, et vous gardez tout ce que vous avez
@@ -85,8 +86,10 @@ des quatre ne sert à se connecter, et vous pouvez n'en lier aucune.
 n'est jamais vu, ni transmis, ni stocké, et Steam ne nous renvoie que votre
 **identifiant SteamID64** — un nombre de dix-sept chiffres, public.
 
-**RetroAchievements** se lie par votre pseudo et une clé d'API que vous générez sur leur
-site. Votre mot de passe RetroAchievements n'est jamais demandé.
+**RetroAchievements** se lie par votre pseudo. Pour prouver qu'il est bien le vôtre,
+l'application vous donne un code court à coller dans la devise de votre profil
+RetroAchievements ; nous relisons cette devise, qui est publique, puis nous oublions le code.
+Ni votre mot de passe RetroAchievements ni aucune clé d'API ne vous sont demandés.
 
 **PlayStation** se lie de deux façons. Sur iPhone et sur Android, par la page de connexion de Sony, qui
 s'ouvre dans une fenêtre du navigateur de votre système : vous saisissez votre mot de passe
@@ -120,6 +123,7 @@ dans l'application.
 | Pseudo PlayStation | PlayStation | Vous relier à vos trophées |
 | Gamertag et identifiant Xbox (XUID) | Xbox | Vous relier à vos succès, et reconnaître un changement de compte |
 | Pseudo RetroAchievements | RetroAchievements | Vous relier à vos succès |
+| Code de preuve RetroAchievements | Calculé | Vérifier que le pseudo lié est le vôtre ; effacé dès la liaison, sans valeur après 30 minutes |
 | Pseudo Steam et image de profil | Steam | Afficher votre identité dans l'application |
 | Liste de vos jeux, temps de jeu, date de dernière partie | Les plateformes liées | Prioriser ce qu'il vous reste à viser |
 | Vos succès débloqués et leur date | Les plateformes liées | Le cœur de l'application |
@@ -293,8 +297,8 @@ un compte PlayStation, avec le jeton de session que vous avez fourni.
 d'accès issu de votre connexion Microsoft. Microsoft sait donc que vous avez autorisé
 Eukleia. Nous ne lui transmettons aucune autre donnée.
 
-**RetroAchievements.** Interrogé uniquement si vous avez lié un compte, avec votre pseudo
-et votre clé d'API.
+**RetroAchievements.** Interrogé uniquement si vous avez lié un compte, ou demandé à le
+lier, avec votre pseudo et la clé d'API d'Eukleia.
 
 **Expo (650 Industries, Inc., États-Unis), puis Apple ou Google : l'acheminement des
 alertes envoyées par notre serveur.** Uniquement si vous avez allumé l'une de ces alertes
@@ -519,6 +523,14 @@ Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.
 Tant que votre compte existe. Elles sont supprimées **immédiatement** lorsque vous
 supprimez votre compte, sans période de rétention ni copie de sauvegarde conservée à
 cette fin.
+
+**Un compte sans adresse inactif depuis douze mois est effacé automatiquement.** Un compte
+ouvert par « Continuer sans compte » qui ne s'est pas connecté depuis douze mois est
+supprimé par une tâche quotidienne du serveur, exactement comme si vous aviez touché
+« Supprimer mon compte » : tout ce que la section 8 énumère part, et seules les
+exceptions ci-dessous subsistent, détachées. Ouvrir l'application compte comme une
+connexion : un compte dont vous vous servez, même rarement, n'est jamais concerné. Un
+compte Apple ou Google ne l'est pas non plus ; il reste tant que vous ne le supprimez pas.
 
 Les données techniques de connexion (section 4) expirent en quelques minutes. Le jeton de
 notification est supprimé dès que vous éteignez les alertes envoyées par notre serveur ou
